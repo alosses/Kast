@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero Estratégico: Los 100 Primeros Días (J.A. Kast)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Roboto Condensed', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        
+        .chart-wrapper { position: relative; width: 100%; }
+        
+        /* Tarjetas con fondo blanco puro y sombra suave */
+        .card { 
+            background: #ffffff; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); 
+            border: 1px solid #E2E8F0;
+            border-top: 4px solid #1D4ED8; 
+        }
+        .card-red { border-top-color: #B91C1C; }
+        .card-amber { border-top-color: #D97706; }
+        
+        .prob-badge { font-size: 0.75rem; font-weight: bold; padding: 4px 10px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .prob-high { background-color: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+        .prob-med { background-color: #FEF3C7; color: #78350F; border: 1px solid #FDE68A; }
+        .prob-low { background-color: #FEE2E2; color: #7F1D1D; border: 1px solid #FECACA; }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-50 pb-20">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-12 border-b-8 border-red-700 shadow-xl relative overflow-hidden">
+        <!-- Decoration background -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <div class="inline-block bg-red-700 text-white text-[10px] font-black px-3 py-1 mb-4 tracking-[0.2em] uppercase rounded shadow-lg">Informe Confidencial</div>
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">Estrategia: Los 100 Primeros Días</h1>
+            <p class="text-slate-300 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                Análisis de viabilidad del programa de gobierno de José Antonio Kast, contrastado con datos históricos y proyección legislativa real.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 space-y-12">
+
+        <!-- SECTION 1: HOJA DE RUTA -->
+        <section>
+            <div class="flex items-end justify-between mb-8 border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">1. Hoja de Ruta Prioritaria</h2>
+                    <p class="text-slate-500 text-sm mt-1">Acciones clave ordenadas por ventana de tiempo y probabilidad.</p>
+                </div>
+                <span class="hidden md:inline-block bg-white border border-slate-200 text-slate-500 text-xs px-3 py-1 rounded shadow-sm">
+                    Fuente: Bases Programáticas (18 Ago 2025)
+                </span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tarjeta 1 -->
+                <div class="card p-6 hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Día 1-7</span>
+                        <span class="prob-badge prob-high">90% Prob.</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 leading-none mb-3">Fronteras y Estado de Excepción</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-grow">
+                        Decreto Supremo para despliegue militar inmediato y control físico (zanjas) en pasos fronterizos.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100">
+                         <p class="text-[10px] text-slate-400 font-bold uppercase">Mecanismo: Administrativo</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="card p-6 hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Día 1-30</span>
+                        <span class="prob-badge prob-high">85% Prob.</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 leading-none mb-3">Auditoría "Operadores Políticos"</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-grow">
+                        Suspensión inmediata de contrataciones y revisión exhaustiva de honorarios estatales.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100">
+                         <p class="text-[10px] text-slate-400 font-bold uppercase">Mecanismo: Gestión</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="card card-amber p-6 hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Día 30-60</span>
+                        <span class="prob-badge prob-med">45% Prob.</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 leading-none mb-3">Reforma Tributaria (Baja Impuestos)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-grow">
+                        Proyecto de ley para reducir impuesto corporativo. Requiere negociación compleja en el Senado.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100">
+                         <p class="text-[10px] text-amber-600 font-bold uppercase">Mecanismo: Ley Simple</p>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="card card-red p-6 hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[10px] font-black text-slate-400 tracking-widest uppercase">Día 60-100</span>
+                        <span class="prob-badge prob-low">25% Prob.</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 leading-none mb-3">Fusión de Ministerios</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4 flex-grow">
+                        Eliminación del Min. de la Mujer y Cultura. Generará movilizaciones masivas (ANEF).
+                    </p>
+                    <div class="pt-4 border-t border-slate-100">
+                         <p class="text-[10px] text-red-600 font-bold uppercase">Mecanismo: Ley Quórum</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: COMPARATIVA HISTÓRICA -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 card p-8">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-slate-900">Efectividad Legislativa Histórica</h3>
+                    <p class="text-slate-500 text-sm">Proyectos aprobados con "urgencia" en los primeros 100 días de mandato.</p>
+                </div>
+                <div class="chart-wrapper h-80 w-full">
+                    <canvas id="historicalChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card p-0 flex flex-col overflow-hidden h-[450px] lg:h-auto">
+                <div class="bg-slate-50 p-5 border-b border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800">Archivo Histórico</h3>
+                    <p class="text-xs text-slate-500 uppercase tracking-wider font-bold">Logros Primeros 100 Días</p>
+                </div>
+                <div class="p-0 overflow-y-auto custom-scrollbar h-full bg-white">
+                    <div class="divide-y divide-slate-100">
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">P. Aylwin (1990)</strong>
+                            <p class="text-xs text-slate-600">Reforma Tributaria consensuada.</p>
+                        </div>
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">R. Lagos (2000)</strong>
+                            <p class="text-xs text-slate-600">Seguro de Desempleo y Ley de Evasión.</p>
+                        </div>
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">M. Bachelet I (2006)</strong>
+                            <p class="text-xs text-slate-600">Gratuidad salud >60 años.</p>
+                        </div>
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">S. Piñera I (2010)</strong>
+                            <p class="text-xs text-slate-600">Ley de Reconstrucción (27F).</p>
+                        </div>
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">M. Bachelet II (2014)</strong>
+                            <p class="text-xs text-slate-600">Bono Marzo Permanente.</p>
+                        </div>
+                        <div class="p-4 hover:bg-slate-50 transition">
+                            <strong class="text-blue-700 text-sm block mb-1">G. Boric (2022)</strong>
+                            <p class="text-xs text-slate-600">Aumento Sueldo Mínimo y Escazú.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SALUD & VIABILIDAD -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- La Trampa de Salud -->
+            <div class="card p-8 border-t-8 border-teal-600">
+                <div class="mb-6 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900">La "Trampa" de Salud</h3>
+                        <p class="text-slate-500 text-sm mt-1">Dilema: Gastar más para reducir la lista vs. Austeridad.</p>
+                    </div>
+                </div>
+                <div class="chart-wrapper h-72">
+                    <canvas id="healthChart"></canvas>
+                </div>
+                <div class="mt-4 text-[10px] text-center text-slate-400 uppercase tracking-widest font-bold">
+                    Fuente: Minsal / Proyección Propia
+                </div>
+            </div>
+
+            <!-- Matriz de Viabilidad -->
+            <div class="card p-8 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-slate-900">Matriz de Viabilidad</h3>
+                    <p class="text-slate-500 text-sm">Análisis multidimensional de las 4 promesas clave.</p>
+                </div>
+                <div class="chart-wrapper h-72 flex-grow">
+                    <canvas id="viabilityRadar"></canvas>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 mt-4 text-[10px] text-slate-400 font-bold uppercase">
+                    <div class="flex items-center"><span class="w-2 h-2 bg-blue-900 rounded-full mr-1"></span> Seguridad</div>
+                    <div class="flex items-center"><span class="w-2 h-2 bg-green-700 rounded-full mr-1"></span> Estado</div>
+                    <div class="flex items-center"><span class="w-2 h-2 bg-amber-600 rounded-full mr-1"></span> Salud</div>
+                    <div class="flex items-center"><span class="w-2 h-2 bg-red-700 rounded-full mr-1"></span> Impuestos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FRICCIÓN & CAPITAL POLÍTICO -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            
+            <!-- GRAFICO 1: Fricción Legislativa -->
+            <div class="card p-8 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-slate-800">Fricción Legislativa: El Hemiciclo</h3>
+                    <div class="flex justify-between items-baseline mt-2">
+                        <p class="text-sm text-slate-500">Distribución de escaños proyectada.</p>
+                        <span class="text-xs font-black bg-slate-100 px-2 py-1 rounded text-slate-600">META: 78 VOTOS</span>
+                    </div>
+                </div>
+                
+                <div class="chart-wrapper h-80 w-full relative flex justify-center items-center">
+                    <canvas id="frictionChart"></canvas>
+                </div>
+                
+                <div class="mt-6 flex flex-wrap justify-center gap-2 text-xs">
+                    <!-- Leyenda Manual para claridad -->
+                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded font-bold">Izquierda: 64</span>
+                    <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded font-bold">Derecha: 76</span>
+                    <span class="px-2 py-1 bg-orange-100 text-orange-800 rounded font-bold">PDG: 14</span>
+                    <span class="px-2 py-1 bg-gray-100 text-gray-800 rounded font-bold">Otros: 1</span>
+                </div>
+            </div>
+
+            <!-- GRAFICO 2: El Desgaste del Poder -->
+            <div class="card p-8 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-slate-800">La Erosión del Poder</h3>
+                    <p class="text-sm text-slate-500">Capital Inicial (% Votos) vs. Aprobación Final.</p>
+                </div>
+                <div class="chart-wrapper h-80 w-full">
+                    <canvas id="powerErosionChart"></canvas>
+                </div>
+                <div class="mt-4 text-center text-xs text-slate-400 italic">
+                    * Datos históricos de Servel y Cadem/CEP al final del mandato.
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSIÓN EXTENDIDA -->
+        <section class="bg-white rounded-xl p-10 shadow-lg border-l-8 border-slate-900 mb-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-6 font-playfair">Conclusión: La Ventana de Oportunidad</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="prose prose-slate">
+                    <p class="text-lg leading-relaxed text-slate-700">
+                        Los datos son claros: <strong>Kast asumirá con su máximo nivel de capital político el Día 1.</strong> Con 76 escaños en su alianza (a solo 2 de la mayoría simple), tiene una posición inicial más fuerte que Boric, pero insuficiente para imponer reformas estructurales radicales sin negociar.
+                    </p>
+                    <p class="text-lg leading-relaxed text-slate-700">
+                        El <strong>Partido de la Gente (14 Escaños)</strong> será el árbitro absoluto de los primeros 100 días.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-blue-900 uppercase tracking-wider text-sm mb-4">Recomendación Estratégica</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 text-xl font-bold">✓</span>
+                            <span class="text-slate-700 text-sm"><strong>Días 1-30 (Administrativo):</strong> Ejecutar control de fronteras y auditorías. Son visibles, populares y no requieren votos.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2 text-xl font-bold">⚠</span>
+                            <span class="text-slate-700 text-sm"><strong>Días 30-100 (Legislativo):</strong> Elegir UNA sola batalla. La Reforma Tributaria es prioritaria para la economía. Postergar la fusión de ministerios para evitar abrir frentes de conflicto social prematuro.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- CONFIG GLOBAL ---
+        Chart.register(ChartDataLabels);
+        Chart.defaults.font.family = "'Roboto Condensed', sans-serif";
+        Chart.defaults.color = '#64748B';
+        Chart.defaults.font.size = 12;
+        
+        // Desactivar grids globalmente
+        Chart.defaults.scale.grid.display = false;
+        Chart.defaults.scale.grid.drawBorder = false; // Opcional: quita la línea del eje
+        
+        // Color de fondo para datalabels por defecto (blanco con borde suave)
+        const badgeStyle = {
+            backgroundColor: 'white',
+            borderRadius: 4,
+            borderWidth: 1,
+            borderColor: '#E2E8F0',
+            padding: {top: 4, bottom: 4, left: 6, right: 6},
+            font: {weight: 'bold', size: 11}
+        };
+
+        // --- 1. GRÁFICO FRICCIÓN (DONUT ACTUALIZADO) ---
+        new Chart(document.getElementById('frictionChart'), {
+            type: 'doughnut',
+            data: {
+                // Orden: Izquierda -> Centro -> Derecha (para efecto visual de hemiciclo si fuera semi-circulo, pero es donut completo)
+                labels: ['Unidad por Chile', 'Verdes Reg Hum', 'Otros', 'P. de la Gente', 'Ch Grande y Unido', 'Cambio por Ch'],
+                datasets: [{
+                    data: [61, 3, 1, 14, 34, 42], 
+                    backgroundColor: [
+                        '#DC2626', // Unidad por Chile (Rojo)
+                        '#16A34A', // Verdes (Verde)
+                        '#94A3B8', // Otros (Gris)
+                        '#F97316', // PDG (Naranja)
+                        '#1E40AF', // Ch Grande (Azul Fuerte)
+                        '#3B82F6'  // Cambio por Ch (Azul Claro)
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '55%',
+                layout: { padding: 20 },
+                plugins: {
+                    legend: { display: false }, // Ocultamos leyenda estándar para usar etiquetas directas
+                    datalabels: {
+                        color: (ctx) => {
+                             // Texto blanco para segmentos oscuros, oscuro para claros
+                             const val = ctx.dataset.data[ctx.dataIndex];
+                             return (val === 1) ? '#64748B' : 'white'; 
+                        },
+                        font: (ctx) => {
+                            const val = ctx.dataset.data[ctx.dataIndex];
+                            // Hacer más grande los números importantes
+                            return { weight: 'bold', size: val > 10 ? 16 : 10 };
+                        },
+                        formatter: (value, ctx) => {
+                            // Mostrar nombre si es grande, solo numero si es chico
+                            if (value > 10) return value;
+                            return value;
+                        },
+                        anchor: 'center',
+                        align: 'center',
+                        offset: 0
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => ` ${ctx.label}: ${ctx.raw} escaños`
+                        },
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        titleColor: '#1E293B',
+                        bodyColor: '#475569',
+                        borderColor: '#E2E8F0',
+                        borderWidth: 1,
+                        padding: 10
+                    }
+                }
+            }
+        });
+
+        // --- 2. LA TRAMPA DE SALUD (LINEA MEJORADA) ---
+        new Chart(document.getElementById('healthChart'), {
+            type: 'line',
+            data: {
+                labels: ['2016', '2018', '2020', '2022', '2024'],
+                datasets: [
+                    {
+                        label: 'Días de Espera',
+                        data: [400, 380, 550, 490, 520],
+                        borderColor: '#B91C1C', // Rojo Oscuro
+                        backgroundColor: 'white',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#B91C1C',
+                        pointBorderColor: 'white',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.3,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                layout: { padding: { top: 20, right: 20, left: 10, bottom: 10 } },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'AÑO', font: {weight: 'bold', size: 10}, color: '#94A3B8' },
+                        grid: { display: false } // SIN GRID
+                    },
+                    y: {
+                        title: { display: true, text: 'DÍAS PROMEDIO', font: {weight: 'bold', size: 10}, color: '#94A3B8' },
+                        grid: { display: false }, // SIN GRID
+                        min: 300,
+                        suggestedMax: 600
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: {
+                        align: 'top',
+                        anchor: 'end',
+                        offset: 4,
+                        color: '#B91C1C',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: (value) => value
+                    }
+                }
+            }
+        });
+
+        // --- 3. EROSIÓN DEL PODER (BARRAS AGRUPADAS) ---
+        new Chart(document.getElementById('powerErosionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Aylwin', 'Frei', 'Lagos', 'Bachelet I', 'Piñera I', 'Bach II', 'Piñera II', 'Boric'],
+                datasets: [
+                    {
+                        label: '% Votos (Inicio)',
+                        data: [55, 58, 51, 53, 52, 62, 55, 56],
+                        backgroundColor: '#CBD5E1', // Gris Claro
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.7
+                    },
+                    {
+                        label: '% Aprobación (Final)',
+                        data: [55, 28, 60, 84, 50, 39, 24, 30],
+                        backgroundColor: (ctx) => {
+                             const v = ctx.raw;
+                             if(v >= 50) return '#15803D';
+                             if(v >= 35) return '#D97706';
+                             return '#B91C1C';
+                        },
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } }, // SIN GRID
+                    y: { display: false, grid: { display: false } } // Eje Y invisible para limpieza
+                },
+                plugins: {
+                    legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 6 } },
+                    datalabels: {
+                        display: true,
+                        anchor: 'end',
+                        align: 'top',
+                        color: '#475569',
+                        font: { size: 10, weight: 'bold' },
+                        formatter: Math.round
+                    }
+                }
+            }
+        });
+
+        // --- 4. HISTÓRICO LEGISLATIVO (BARRA SIMPLE) ---
+        new Chart(document.getElementById('historicalChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Aylwin', 'Frei', 'Lagos', 'Bach I', 'Piñera I', 'Bach II', 'Piñera II', 'Boric'],
+                datasets: [{
+                    data: [82, 68, 70, 62, 75, 58, 48, 35],
+                    backgroundColor: '#3B82F6',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { display: false, grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    datalabels: {
+                        color: 'white',
+                        anchor: 'end',
+                        align: 'bottom',
+                        font: { weight: 'bold' },
+                        formatter: (val) => val + '%'
+                    }
+                }
+            }
+        });
+
+        // --- 5. RADAR VIABILIDAD ---
+        new Chart(document.getElementById('viabilityRadar'), {
+            type: 'radar',
+            data: {
+                labels: ['Popularidad', 'Legalidad', 'Bajo Costo', 'Político', 'Rapidez'],
+                datasets: [
+                    { label: 'Seguridad', data: [90, 80, 70, 50, 90], borderColor: '#1E3A8A', borderWidth: 2 },
+                    { label: 'Estado', data: [40, 20, 90, 10, 20], borderColor: '#15803D', borderWidth: 2 },
+                    { label: 'Salud', data: [100, 90, 10, 80, 50], borderColor: '#D97706', borderWidth: 2 },
+                    { label: 'Impuestos', data: [80, 40, 30, 40, 40], borderColor: '#B91C1C', borderWidth: 2 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        grid: { color: '#F1F5F9' }, // Grid muy suave solo para referencia radial
+                        ticks: { display: false },
+                        pointLabels: { font: { size: 11, weight: 'bold' }, color: '#64748B' }
+                    }
+                },
+                plugins: { legend: { display: false }, datalabels: { display: false } }
+            }
+        });
+
+    </script>
+</body>
+</html>
